@@ -7,7 +7,7 @@
 // gate.js NON nasconde il catalogo: imposta window.DOWNLOAD_ABILITATO,
 // mostra/nasconde il riquadro di registrazione e avvisa download.js con
 // l'evento «download-gate» a ogni cambio di stato.
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -57,7 +57,7 @@ const cfg = window.FIREBASE_CONFIG || {};
 if (!cfg.apiKey || cfg.apiKey === "DA_INSERIRE") {
   impostaStato("ospite", "La registrazione è in fase di attivazione: riprova più tardi, oppure contattaci via email.");
 } else {
-  const app = initializeApp(cfg, "gate");
+  const app = getApps().length ? getApp() : initializeApp(cfg);
   const auth = getAuth(app);
   const db = getFirestore(app);
   // Finché Firebase non risponde, i pulsanti restano bloccati.
