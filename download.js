@@ -437,7 +437,34 @@ function creaFiltri() {
 document.addEventListener("download-gate", function () {
   document.querySelectorAll("[data-azione]").forEach(function (b) {
     var id = b.getAttribute("data-azione");
-    var p = PROGRAMMI.filter(function (x) { return x.id === id; })[0];
+    var p = PROGRAMMI.filter(function (x) { return x.id === id; },
+  {
+    id: "webradio",
+    nome: "Web Radio di Gianluca Bisesi",
+    categoria: "Musica e audio",
+    tipo: "Servizio online",
+    versione: "1.0",
+    url: "https://vetrinaoccasioni.site/radio/",
+    pulsante: "Ascolta gratis",
+    requisiti: "Qualsiasi browser moderno; ascolto gratuito con registrazione gratuita",
+    nuovo: true,
+    descrizione: "La web radio in onda 24 ore su 24: musica libera, guide utili in audio, meteo, TG nazionale e Termini Imerese.",
+    lunga: "La Web Radio di Gianluca Bisesi trasmette in rotazione continua: musica libera da diritti creata da noi, guide utili lette in audio, il meteo alle 07:00, 13:00 e 19:00, il TG nazionale alle 08:00, 13:30 e 20:30, l'edizione straordinaria per le grandi notizie e le bellezze di Termini Imerese. L'ascolto è gratuito dopo la registrazione gratuita (con Google oppure con email verificata). C'è anche l'app compagna «App Radio di Bisesi Gianluca»."
+  },
+  {
+    id: "webtv",
+    nome: "Web TV di Gianluca Bisesi",
+    categoria: "Video",
+    tipo: "Servizio online",
+    versione: "1.0",
+    url: "https://vetrinaoccasioni.site/webtv/",
+    pulsante: "Guarda gratis",
+    requisiti: "Qualsiasi browser moderno; visione gratuita con registrazione gratuita",
+    nuovo: true,
+    descrizione: "La web TV in onda 24 ore su 24: i video di Gianluca Bisesi in rotazione continua, come un vero canale.",
+    lunga: "La Web TV di Gianluca Bisesi manda in onda a rotazione i video del canale: guide utili, servizi spiegati in video e le bellezze di Termini Imerese, con meteo, TG nazionale ed edizione straordinaria agli orari del palinsesto. «Ora in onda» e «A seguire» sono toccabili per saltare al video che preferisci. La visione è gratuita dopo la registrazione gratuita (con Google oppure con email verificata). C'è anche l'app compagna «App Web TV di Bisesi Gianluca»."
+  }
+)[0];
     if (p) b.textContent = (window.DOWNLOAD_ABILITATO ? "" : "🔒 ") + p.pulsante;
   });
 });
