@@ -16,7 +16,9 @@ var CATEGORIE = [
   "Creatività",
   "Annunci e risparmio",
   "Cibo",
-  "Studio e lingue"
+  "Studio e lingue",
+  "Musica e audio",
+  "Video"
 ];
 
 var PROGRAMMI = [
@@ -220,6 +222,32 @@ var PROGRAMMI = [
     badge: "A breve",
     descrizione: "Parla nella tua lingua e l'app traduce e legge ad alta voce nella lingua dell'altro.",
     lunga: "Un traduttore pensato per le conversazioni: imposti le due lingue, premi «PARLA», detti la frase e l'app la trascrive, la traduce e la legge ad alta voce nella lingua dell'altra persona — e poi fa lo stesso al contrario. L'indirizzo web è in attivazione: la scheda è già qui, il pulsante si accende appena il certificato del sito è pronto."
+  },
+  {
+    id: "webradio",
+    nome: "Web Radio di Gianluca Bisesi",
+    categoria: "Musica e audio",
+    tipo: "Servizio online",
+    versione: "1.0",
+    url: "https://vetrinaoccasioni.site/radio/",
+    pulsante: "Ascolta gratis",
+    requisiti: "Qualsiasi browser moderno; ascolto gratuito con registrazione gratuita",
+    nuovo: true,
+    descrizione: "La web radio in onda 24 ore su 24 con la voce di Falco: guide utili, meteo, TG nazionale, eventi, feste e sagre di Sicilia.",
+    lunga: "La Web Radio di Gianluca Bisesi non trasmette musica: solo contenuti parlati con la voce di Falco — guide utili in audio, il meteo alle 07:00, 13:00 e 19:00, il TG nazionale alle 08:00, 13:30 e 20:30, le bellezze di Termini Imerese e, dalle 17:00, eventi, feste, fiere e sagre del territorio, con l'edizione straordinaria per le grandi notizie. Ogni fascia del palinsesto è cliccabile per riascoltare quello che ti sei perso. L'ascolto è gratuito dopo la registrazione gratuita (con Google oppure con email verificata). C'è anche l'app compagna «App Radio di Bisesi Gianluca»."
+  },
+  {
+    id: "webtv",
+    nome: "Web TV di Gianluca Bisesi",
+    categoria: "Video",
+    tipo: "Servizio online",
+    versione: "1.0",
+    url: "https://vetrinaoccasioni.site/webtv/",
+    pulsante: "Guarda gratis",
+    requisiti: "Qualsiasi browser moderno; visione gratuita con registrazione gratuita",
+    nuovo: true,
+    descrizione: "La web TV in onda 24 ore su 24: i video di Gianluca Bisesi in rotazione continua, come un vero canale.",
+    lunga: "La Web TV di Gianluca Bisesi manda in onda a rotazione i video del canale: guide utili, servizi spiegati in video e le bellezze di Termini Imerese, con meteo, TG nazionale ed edizione straordinaria agli orari del palinsesto. Ogni fascia del palinsesto è cliccabile per rivedere il video che ti sei perso. La visione è gratuita dopo la registrazione gratuita (con Google oppure con email verificata). C'è anche l'app compagna «App Web TV di Bisesi Gianluca»."
   }
 ];
 
@@ -438,32 +466,6 @@ document.addEventListener("download-gate", function () {
   document.querySelectorAll("[data-azione]").forEach(function (b) {
     var id = b.getAttribute("data-azione");
     var p = PROGRAMMI.filter(function (x) { return x.id === id; },
-  {
-    id: "webradio",
-    nome: "Web Radio di Gianluca Bisesi",
-    categoria: "Musica e audio",
-    tipo: "Servizio online",
-    versione: "1.0",
-    url: "https://vetrinaoccasioni.site/radio/",
-    pulsante: "Ascolta gratis",
-    requisiti: "Qualsiasi browser moderno; ascolto gratuito con registrazione gratuita",
-    nuovo: true,
-    descrizione: "La web radio in onda 24 ore su 24: musica libera, guide utili in audio, meteo, TG nazionale e Termini Imerese.",
-    lunga: "La Web Radio di Gianluca Bisesi trasmette in rotazione continua: musica libera da diritti creata da noi, guide utili lette in audio, il meteo alle 07:00, 13:00 e 19:00, il TG nazionale alle 08:00, 13:30 e 20:30, l'edizione straordinaria per le grandi notizie e le bellezze di Termini Imerese. L'ascolto è gratuito dopo la registrazione gratuita (con Google oppure con email verificata). C'è anche l'app compagna «App Radio di Bisesi Gianluca»."
-  },
-  {
-    id: "webtv",
-    nome: "Web TV di Gianluca Bisesi",
-    categoria: "Video",
-    tipo: "Servizio online",
-    versione: "1.0",
-    url: "https://vetrinaoccasioni.site/webtv/",
-    pulsante: "Guarda gratis",
-    requisiti: "Qualsiasi browser moderno; visione gratuita con registrazione gratuita",
-    nuovo: true,
-    descrizione: "La web TV in onda 24 ore su 24: i video di Gianluca Bisesi in rotazione continua, come un vero canale.",
-    lunga: "La Web TV di Gianluca Bisesi manda in onda a rotazione i video del canale: guide utili, servizi spiegati in video e le bellezze di Termini Imerese, con meteo, TG nazionale ed edizione straordinaria agli orari del palinsesto. «Ora in onda» e «A seguire» sono toccabili per saltare al video che preferisci. La visione è gratuita dopo la registrazione gratuita (con Google oppure con email verificata). C'è anche l'app compagna «App Web TV di Bisesi Gianluca»."
-  }
 )[0];
     if (p) b.textContent = (window.DOWNLOAD_ABILITATO ? "" : "🔒 ") + p.pulsante;
   });
