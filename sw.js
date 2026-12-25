@@ -1,6 +1,6 @@
 // Service worker Download Bisesi Gianluca — cache leggera per avvio rapido dell'app installata.
 // Nota: i moduli Firebase arrivano da CDN esterni e non vengono messi in cache qui.
-var CACHE = "download-v1";
+var CACHE = "download-v2";
 var PAGINE = [
   "./",
   "./index.html",
